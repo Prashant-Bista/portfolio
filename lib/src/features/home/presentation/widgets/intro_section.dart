@@ -49,7 +49,7 @@ class _DesktopIntroduction extends StatelessWidget {
         Expanded(flex: 6, child: _IntroductionContent(model: model)),
 
         const Spacer(),
-        Center(child: _ProfileImage(model: model)),
+        if (model.showPhoto) Center(child: _ProfileImage(model: model)),
       ],
     );
   }
@@ -64,7 +64,7 @@ class _MobileIntroduction extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _ProfileImage(model: model),
+        if (model.showPhoto) _ProfileImage(model: model),
 
         SizedBox(height: 45.h),
 

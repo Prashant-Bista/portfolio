@@ -18,6 +18,7 @@ _PersonalInfoModel _$PersonalInfoModelFromJson(Map<String, dynamic> json) =>
       github: json['github'] as String,
       instagram: json['instagram'] as String,
       linkedin: json['linkedin'] as String,
+      showPhoto: json['show_photo'] as bool,
       techStack: json['tech_stack'] as Map<String, dynamic>,
       workExperience: json['work_experience'] as String,
     );
@@ -34,6 +35,7 @@ Map<String, dynamic> _$PersonalInfoModelToJson(_PersonalInfoModel instance) =>
       'github': instance.github,
       'instagram': instance.instagram,
       'linkedin': instance.linkedin,
+      'show_photo': instance.showPhoto,
       'tech_stack': instance.techStack,
       'work_experience': instance.workExperience,
     };

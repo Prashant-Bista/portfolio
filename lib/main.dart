@@ -6,8 +6,8 @@ import 'package:portfolio/firebase_options.dart';
 import 'package:portfolio/src/core/components/portfolio_schema.dart';
 import 'package:portfolio/src/core/config/router/router_config.dart';
 
-void main() async{
-      await  Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+void main() async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const MyApp());
 }
@@ -24,14 +24,12 @@ class MyApp extends StatelessWidget {
       splitScreenMode: false,
       child: ProviderScope(
         child: MaterialApp.router(
-          title: 'Flutter Demo',
+          title: 'Prashant Bista',
           routerConfig: AppRouterConfig.router,
           theme: ThemeData(
-            
             colorScheme: AppTheme.colorScheme,
-            textTheme: AppTheme.textTheme
+            textTheme: AppTheme.textTheme,
           ),
-          
         ),
       ),
     );
