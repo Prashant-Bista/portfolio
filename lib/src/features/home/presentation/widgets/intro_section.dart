@@ -9,12 +9,8 @@ import 'package:portfolio/src/core/constants/static_data.dart';
 import 'package:portfolio/src/features/home/data/model/personal_info_model.dart';
 import 'package:portfolio/src/features/home/presentation/provider/get_personal_details_provider.dart';
 
-
-
 class IntroductionSection extends ConsumerWidget {
-  const IntroductionSection({
-    super.key,
-  });
+  const IntroductionSection({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,9 +20,7 @@ class IntroductionSection extends ConsumerWidget {
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 800;
         return Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: 80.h,
-          ),
+          padding: EdgeInsets.symmetric(vertical: 80.h),
           child: personalDetails.when(
             data: (model) => isMobile
                 ? _MobileIntroduction(model: model)
@@ -34,13 +28,14 @@ class IntroductionSection extends ConsumerWidget {
             error: (error, st) => isMobile
                 ? _MobileIntroduction(model: staticPersonalInfo)
                 : _DesktopIntroduction(model: staticPersonalInfo),
-            loading: () =>  ResponsiveShimmer(height: 500.h,),
+            loading: () => ResponsiveShimmer(height: 500.h),
           ),
         );
       },
     );
   }
 }
+
 class _DesktopIntroduction extends StatelessWidget {
   const _DesktopIntroduction({required this.model});
 
@@ -51,17 +46,15 @@ class _DesktopIntroduction extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Expanded(
-          flex: 6,
-          child: _IntroductionContent(model: model),
-        ),
+        Expanded(flex: 6, child: _IntroductionContent(model: model)),
 
-const Spacer(),
+        const Spacer(),
         Center(child: _ProfileImage(model: model)),
       ],
     );
   }
 }
+
 class _MobileIntroduction extends StatelessWidget {
   const _MobileIntroduction({required this.model});
 
@@ -80,6 +73,7 @@ class _MobileIntroduction extends StatelessWidget {
     );
   }
 }
+
 class _IntroductionContent extends StatelessWidget {
   const _IntroductionContent({required this.model});
 
@@ -95,17 +89,14 @@ class _IntroductionContent extends StatelessWidget {
       children: [
         LabelChip(
           label: AppStrings.introduction,
-          backgroundColor:
-              colors.primary.withValues(alpha: 0.10),
+          backgroundColor: colors.primary.withValues(alpha: 0.10),
           textColor: colors.primary,
-          padding: EdgeInsets.symmetric(
-            horizontal: 14.w,
-            vertical: 8.h,
-          ),
-          borderRadius: BorderRadius.circular(20.r),
+          fontSize: 18,
+          padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          borderRadius: BorderRadius.circular(20),
           icon: Container(
-            width: 6.w,
-            height: 6.w,
+            width: 6,
+            height: 6,
             decoration: BoxDecoration(
               color: colors.primary,
               shape: BoxShape.circle,
@@ -118,7 +109,7 @@ class _IntroductionContent extends StatelessWidget {
         Text(
           AppStrings.aboutMe,
           style: textTheme.displaySmall?.copyWith(
-            fontSize: 48.sp,
+            fontSize: 48,
             fontWeight: FontWeight.w300,
             letterSpacing: -1.5,
           ),
@@ -129,7 +120,7 @@ class _IntroductionContent extends StatelessWidget {
         Text(
           model.name,
           style: textTheme.headlineMedium?.copyWith(
-            fontSize: 27.sp,
+            fontSize: 27,
             color: colors.primary,
             fontWeight: FontWeight.w400,
           ),
@@ -138,14 +129,10 @@ class _IntroductionContent extends StatelessWidget {
         SizedBox(height: 20.h),
 
         ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: 760.w,
-          ),
+          constraints: BoxConstraints(maxWidth: 760),
           child: Text(
             model.description,
-            style: textTheme.bodyLarge?.copyWith(
-              height: 1.7,
-            ),
+            style: textTheme.bodyLarge?.copyWith(height: 1.7),
           ),
         ),
 
@@ -156,6 +143,7 @@ class _IntroductionContent extends StatelessWidget {
     );
   }
 }
+
 class _PersonalInformation extends StatelessWidget {
   const _PersonalInformation({required this.model});
 
@@ -196,9 +184,7 @@ class _PersonalInformation extends StatelessWidget {
             children: items
                 .map(
                   (item) => Padding(
-                    padding: EdgeInsets.only(
-                      bottom: 12.h,
-                    ),
+                    padding: EdgeInsets.only(bottom: 12.h),
                     child: item,
                   ),
                 )
@@ -222,6 +208,7 @@ class _PersonalInformation extends StatelessWidget {
     );
   }
 }
+
 class _InfoItem extends StatelessWidget {
   const _InfoItem({
     required this.icon,
@@ -239,24 +226,22 @@ class _InfoItem extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return CommonGreyCard(
-      padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 16.h) ,
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       borderRadius: 12,
       child: Row(
         children: [
           HighlightedIcon(
             iconColor: colors.primary,
             icon: icon,
-            bgColor:
-                colors.primary.withValues(alpha: 0.08),
-            iconSize: 17.sp,
+            bgColor: colors.primary.withValues(alpha: 0.08),
+            iconSize: 17,
           ),
 
           SizedBox(width: 13.w),
 
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   label.toUpperCase(),
@@ -295,8 +280,7 @@ class _ProfileImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius:
-          BorderRadius.circular(22.r),
+      borderRadius: BorderRadius.circular(22.r),
       child: Image.network(
         height: 350,
         width: 350,

@@ -25,6 +25,7 @@ class ProjectScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final projects = ref.watch(getProjectProvider);
     return CustomScaffold(
+      showAnimation: false,
       body: Column(
         children: [
           Expanded(
@@ -64,67 +65,120 @@ class ProjectShowcase extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CommonGreyCard(
-      padding: EdgeInsets.all(48.w),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(flex: 5, child: _ProjectImage(image: project.image)),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
 
-          SizedBox(width: 70.w),
+        final isMobile = width < 600;
+        final isTablet = width >= 600 && width < 1000;
+        final isDesktop = width >= 1000;
 
-          Expanded(flex: 6, child: _ProjectDetails(project: project)),
-        ],
-      ),
+        final padding = isMobile
+            ? 16.0
+            : isTablet
+            ? 28.0
+            : 40.0;
+
+        return CommonGreyCard(
+          padding: EdgeInsets.all(padding),
+          child: isDesktop
+              ? _buildDesktopLayout()
+              : _buildVerticalLayout(isMobile: isMobile, isTablet: isTablet),
+        );
+      },
+    );
+  }
+
+  // Desktop: Image and details side by side
+  Widget _buildDesktopLayout() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          flex: 5,
+          child: _ProjectImage(image: project.image, aspectRatio: 2),
+        ),
+
+        const SizedBox(width: 40),
+
+        Expanded(
+          flex: 6,
+          child: _ProjectDetails(project: project, isMobile: false),
+        ),
+      ],
+    );
+  }
+
+  // Mobile and tablet: Image above details
+  Widget _buildVerticalLayout({
+    required bool isMobile,
+    required bool isTablet,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _ProjectImage(
+          image: project.image,
+          aspectRatio: isMobile ? 20 / 10 : 16 / 8,
+        ),
+
+        SizedBox(height: isMobile ? 24 : 32),
+
+        _ProjectDetails(project: project, isMobile: isMobile),
+      ],
     );
   }
 }
 
 class _ProjectDetails extends StatelessWidget {
   final ProjectModel project;
+  final bool isMobile;
 
-  const _ProjectDetails({required this.project});
+  const _ProjectDetails({required this.project, required this.isMobile});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         CustomText(
           text: project.name,
           textColor: AppColors.lightText,
-          fontSize: 42,
+          fontSize: isMobile ? 28 : 36,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.8,
         ),
 
-        SizedBox(height: 24.h),
+        SizedBox(height: isMobile ? 16 : 24),
 
         CustomText(
           text: project.description,
           textColor: AppColors.secondaryText,
-          fontSize: 18,
+          fontSize: isMobile ? 15 : 18,
           fontWeight: FontWeight.w400,
           lineHeight: 1.6,
         ),
 
-        SizedBox(height: 32.h),
+        SizedBox(height: isMobile ? 22 : 32),
 
-        Container(height: 1.h, color: AppColors.projectBorder),
+        Container(height: 1, color: AppColors.projectBorder),
 
-        SizedBox(height: 28.h),
+        SizedBox(height: isMobile ? 20 : 28),
 
         _ProjectTags(tags: project.tags),
 
-        SizedBox(height: 34.h),
+        SizedBox(height: isMobile ? 24 : 34),
 
         _ProjectLinks(
           google: project.google,
           apple: project.apple,
           github: project.github,
         ),
+
         if (project.caseStudy != null) ...[
-          SizedBox(height: 12.h),
+          const SizedBox(height: 16),
+
           CustomButton(
             label: AppStrings.caseStudy,
             icon: Icons.arrow_right,
@@ -137,7 +191,6 @@ class _ProjectDetails extends StatelessWidget {
               );
             },
             backgroundColor: AppColors.primaryBg,
-
             foregroundColor: AppColors.primary,
           ),
         ],
@@ -148,23 +201,24 @@ class _ProjectDetails extends StatelessWidget {
 
 class _ProjectImage extends StatelessWidget {
   final String image;
+  final double aspectRatio;
 
-  const _ProjectImage({required this.image});
+  const _ProjectImage({required this.image, this.aspectRatio = 16 / 10});
 
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 2,
+      aspectRatio: aspectRatio,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(18),
         child: Image.network(
           image,
+          width: double.infinity,
+          height: double.infinity,
           fit: BoxFit.cover,
-
           errorBuilder: (context, error, stackTrace) {
             return Image.asset(AppImages.projectPlaceholder, fit: BoxFit.cover);
           },
-
           loadingBuilder: (context, child, loadingProgress) {
             if (loadingProgress == null) {
               return child;

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'experience_model.dart';
@@ -9,6 +9,7 @@ part of 'experience_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ExperienceModelCopyWith<ExperienceModel> get copyWith => _$ExperienceModelCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExperienceModel&&(identical(other.company, company) || other.company == company)&&const DeepCollectionEquality().equals(other.description, description)&&(identical(other.role, role) || other.role == role)&&(identical(other.end, end) || other.end == end)&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.start, start) || other.start == start));
+  final _this = this as ExperienceModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExperienceModel&&(identical(other.company, _this.company) || other.company == _this.company)&&const DeepCollectionEquality().equals(other.description, _this.description)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.end, _this.end) || other.end == _this.end)&&(identical(other.order, _this.order) || other.order == _this.order)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.start, _this.start) || other.start == _this.start));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,company,const DeepCollectionEquality().hash(description),role,end,order,const DeepCollectionEquality().hash(tags),start);
+int get hashCode {
+  final _this = this as ExperienceModel;
+  return Object.hash(runtimeType,_this.company,const DeepCollectionEquality().hash(_this.description),_this.role,_this.end,_this.order,const DeepCollectionEquality().hash(_this.tags),_this.start);
+}
 
 @override
 String toString() {
-  return 'ExperienceModel(company: $company, description: $description, role: $role, end: $end, order: $order, tags: $tags, start: $start)';
+  final _this = this as ExperienceModel;
+  return 'ExperienceModel(company: ${_this.company}, description: ${_this.description}, role: ${_this.role}, end: ${_this.end}, order: ${_this.order}, tags: ${_this.tags}, start: ${_this.start})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ExperienceModelCopyWithImpl<$Res>
 /// Create a copy of ExperienceModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? company = null,Object? description = null,Object? role = null,Object? end = freezed,Object? order = null,Object? tags = null,Object? start = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ExperienceModel(
 company: null == company ? _self.company : company // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as List<String>,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.company,_that.description,_that.role,_that.end,_that.order
 @JsonSerializable()
 
 class _ExperienceModel implements ExperienceModel {
-  const _ExperienceModel({required this.company, required final  List<String> description, required this.role, @TimestampConverter() this.end, required this.order, required final  List<String> tags, @TimestampConverter() this.start}): _description = description,_tags = tags;
+  const _ExperienceModel({required this.company, required  List<String> description, required this.role, @TimestampConverter() this.end, required this.order, required  List<String> tags, @TimestampConverter() this.start}): _description = description,_tags = tags;
   factory _ExperienceModel.fromJson(Map<String, dynamic> json) => _$ExperienceModelFromJson(json);
 
 @override final  String company;
@@ -251,16 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExperienceModel&&(identical(other.company, company) || other.company == company)&&const DeepCollectionEquality().equals(other._description, _description)&&(identical(other.role, role) || other.role == role)&&(identical(other.end, end) || other.end == end)&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.start, start) || other.start == start));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExperienceModel&&(identical(other.company, company) || other.company == company)&&const DeepCollectionEquality().equals(other.description, _description)&&(identical(other.role, role) || other.role == role)&&(identical(other.end, end) || other.end == end)&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.start, start) || other.start == start));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,company,const DeepCollectionEquality().hash(_description),role,end,order,const DeepCollectionEquality().hash(_tags),start);
+int get hashCode {
+    return Object.hash(runtimeType,company,const DeepCollectionEquality().hash(_description),role,end,order,const DeepCollectionEquality().hash(_tags),start);
+}
 
 @override
 String toString() {
-  return 'ExperienceModel(company: $company, description: $description, role: $role, end: $end, order: $order, tags: $tags, start: $start)';
+    return 'ExperienceModel(company: $company, description: $description, role: $role, end: $end, order: $order, tags: $tags, start: $start)';
 }
 
 

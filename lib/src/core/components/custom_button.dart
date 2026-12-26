@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton( {
+  const CustomButton({
     super.key,
     required this.label,
     this.onPressed,
@@ -49,27 +49,18 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor:
-              backgroundColor ?? colors.primary,
-          foregroundColor:
-              foregroundColor ?? colors.onPrimary,
+          backgroundColor: backgroundColor ?? colors.primary,
+          foregroundColor: foregroundColor ?? colors.onPrimary,
           elevation: 0,
 
-          padding: padding ??
-              EdgeInsets.symmetric(
-                horizontal: 24.w,
-                vertical: 14.h,
-              ),
+          padding:
+              padding ?? EdgeInsets.symmetric(horizontal: 24.w, vertical: 14.h),
 
           shape: RoundedRectangleBorder(
-            borderRadius: borderRadius ??
-                BorderRadius.circular(30.r),
+            borderRadius: borderRadius ?? BorderRadius.circular(30.r),
 
             side: borderColor != null
-                ? BorderSide(
-                    color: borderColor!,
-                    width: 1.w,
-                  )
+                ? BorderSide(color: borderColor!, width: 1.w)
                 : BorderSide.none,
           ),
         ),
@@ -78,10 +69,7 @@ class CustomButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null && !iconAtEnd) ...[
-              Icon(
-                icon,
-                size: (iconSize ?? 16).sp,
-              ),
+              Icon(icon, size: (iconSize ?? 16)),
               SizedBox(width: 8.w),
             ],
 
@@ -91,17 +79,13 @@ class CustomButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: textTheme.labelLarge?.copyWith(
                 fontSize: (fontSize ?? 14),
-                color: foregroundColor ??
-                    colors.onPrimary,
+                color: foregroundColor ?? colors.onPrimary,
               ),
             ),
 
             if (icon != null && iconAtEnd) ...[
               SizedBox(width: 10.w),
-              Icon(
-                icon,
-                size: (iconSize ?? 16),
-              ),
+              Icon(icon, size: (iconSize ?? 16)),
             ],
           ],
         ),

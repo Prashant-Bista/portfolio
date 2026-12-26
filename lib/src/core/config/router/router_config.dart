@@ -1,4 +1,3 @@
-
 import 'package:go_router/go_router.dart';
 import 'package:portfolio/src/core/config/router/routes.dart';
 import 'package:portfolio/src/features/contact/presentation/screens/contact_screen.dart';
@@ -11,45 +10,52 @@ class AppRouterConfig {
   static final GoRouter router = GoRouter(
     initialLocation: Routes.home.path,
     routes: [
-       GoRoute(
+      GoRoute(
         path: Routes.home.path,
         name: Routes.home.name,
-        builder: (context, state) {
-          
-          return HomeScreen();
+        pageBuilder: (context, state) {
+          return NoTransitionPage(key: state.pageKey, child: HomeScreen());
         },
       ),
-       GoRoute(
+      GoRoute(
         path: Routes.experience.path,
         name: Routes.experience.name,
-        builder: (context, state) {
-          
-          return ExperienceScreen();
+        pageBuilder: (context, state) {
+          return NoTransitionPage(
+            key: state.pageKey,
+            child: ExperienceScreen(),
+          );
         },
       ),
-       GoRoute(
+      GoRoute(
         path: Routes.projects.path,
         name: Routes.projects.name,
-        builder: (context, state) {
-          
-          return ProjectScreen();
+        pageBuilder: (context, state) {
+          return NoTransitionPage(key: state.pageKey, child: ProjectScreen());
         },
       ),
-       GoRoute(
+      GoRoute(
         path: Routes.contact.path,
         name: Routes.contact.name,
-        builder: (context, state) {
-          
-          return ContactScreen();
+        pageBuilder: (context, state) {
+          return NoTransitionPage(key: state.pageKey, child: ContactScreen());
         },
       ),
       GoRoute(
         path: Routes.caseStudy.path,
         name: Routes.caseStudy.name,
-        builder: (context, state) {
-          final data = state.extra as Map<String,dynamic>;
-          return CaseStudyScreen(projectName: data["name"], caseStudy: data["case_study"],);
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+
+          return NoTransitionPage(
+            key: state.pageKey,
+            child: CaseStudyScreen(
+              projectName: data["name"],
+              caseStudy: data["case_study"],
+            ),
+          );
         },
       ),
-    ]
-  );}
+    ],
+  );
+}

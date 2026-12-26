@@ -14,15 +14,17 @@ class ExperienceTimeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: [...List.generate(experiences.length, (index) {
-        final experience = experiences[index];
+      children: [
+        ...List.generate(experiences.length, (index) {
+          final experience = experiences[index];
 
-        return ExperienceTimelineItem(
-          experience: experience,
-          isLast: index == experiences.length - 1,
-        );
-      }),
-    ]);
+          return ExperienceTimelineItem(
+            experience: experience,
+            isLast: index == experiences.length - 1,
+          );
+        }),
+      ],
+    );
   }
 }
 
@@ -40,42 +42,101 @@ class ExperienceTimelineItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(width: 10.w),
-
-          _TimelineIndicator(isCurrent: isCurrent, isLast: isLast),
-
-          SizedBox(width: 48.w),
-
-          SizedBox(
-            width: 225,
-            child: CustomText(
-              text: _formatPeriod(
-                experience.start ?? DateTime(1999),
-                experience.end,
-              ),
-              textColor: isCurrent
-                  ? AppColors.primary
-                  : AppColors.secondaryText,
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-              letterSpacing: 0.5,
-            ),
-          ),
-
-          SizedBox(width: 20.w),
-
-          Expanded(
+    return LayoutBuilder(
+      builder: ((context, constraints) {
+        final isMobile = constraints.maxWidth < 900;
+        if (isMobile) {
+          return IntrinsicHeight(
             child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : 70.h),
-              child: _ExperienceContent(experience: experience),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: isCurrent ? 28.r : 18.r,
+                        height: isCurrent ? 28.r : 18.r,
+                        decoration: BoxDecoration(
+                          color: isCurrent ? AppColors.primary : Colors.grey,
+                          shape: BoxShape.circle,
+                          border: isCurrent
+                              ? null
+                              : Border.all(
+                                  color: AppColors.timelineBorder,
+                                  width: 3.r,
+                                ),
+                        ),
+                      ),
+                      SizedBox(width: 24.w),
+                      SizedBox(
+                        width: 225,
+                        child: CustomText(
+                          text: _formatPeriod(
+                            experience.start ?? DateTime(1999),
+                            experience.end,
+                          ),
+                          textColor: isCurrent
+                              ? AppColors.primary
+                              : AppColors.secondaryText,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: isLast ? 0 : 70.h),
+                      child: _ExperienceContent(experience: experience),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+          );
+        } else {
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(width: 10.w),
+
+                _TimelineIndicator(isCurrent: isCurrent, isLast: isLast),
+
+                SizedBox(width: 48.w),
+
+                SizedBox(
+                  width: 225,
+                  child: CustomText(
+                    text: _formatPeriod(
+                      experience.start ?? DateTime(1999),
+                      experience.end,
+                    ),
+                    textColor: isCurrent
+                        ? AppColors.primary
+                        : AppColors.secondaryText,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+
+                SizedBox(width: 20.w),
+
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: isLast ? 0 : 70.h),
+                    child: _ExperienceContent(experience: experience),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+      }),
     );
   }
 

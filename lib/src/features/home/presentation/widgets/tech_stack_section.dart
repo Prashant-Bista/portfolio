@@ -32,7 +32,7 @@ class TechStackSection extends ConsumerWidget {
                     _TechGrid(isMobile: isMobile, stack: data.techStack),
                 error: (Object error, StackTrace stackTrace) =>
                     AppErrorWidget(message: error.toString()),
-                loading: () => ResponsiveShimmer(height: 200.h,),
+                loading: () => ResponsiveShimmer(height: 200.h),
               ),
             ],
           ),
@@ -74,7 +74,7 @@ class _SectionHeader extends StatelessWidget {
         Text(
           AppStrings.technologiesIWorkWith.toUpperCase(),
           style: textTheme.displaySmall?.copyWith(
-            fontSize: 44.sp,
+            fontSize: 44,
             height: 1.05,
             fontWeight: FontWeight.w300,
             letterSpacing: -1.5,

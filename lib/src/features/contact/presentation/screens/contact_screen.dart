@@ -17,13 +17,13 @@ import 'package:portfolio/src/features/home/presentation/provider/get_personal_d
 import 'package:url_launcher/url_launcher.dart';
 
 class ContactScreen extends ConsumerWidget {
-
-  const ContactScreen({super.key,});
+  const ContactScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final presonalDetail = ref.watch(getPersonalDetailsProvider);
     return CustomScaffold(
+      showAnimation: true,
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 40),
@@ -36,7 +36,7 @@ class ContactScreen extends ConsumerWidget {
               presonalDetail.when(
                 data: (data) => LayoutBuilder(
                   builder: (context, constraints) {
-                    if (constraints.maxWidth < 900.w) {
+                    if (constraints.maxWidth < 900) {
                       return Column(
                         children: [
                           _ContactForm(),
@@ -56,10 +56,7 @@ class ContactScreen extends ConsumerWidget {
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          flex: 7,
-                          child: _ContactForm(),
-                        ),
+                        Expanded(flex: 7, child: _ContactForm()),
 
                         SizedBox(width: 24.w),
 
@@ -79,7 +76,7 @@ class ContactScreen extends ConsumerWidget {
                 ),
                 error: (e, st) => LayoutBuilder(
                   builder: (context, constraints) {
-                    if (constraints.maxWidth < 900.w) {
+                    if (constraints.maxWidth < 900) {
                       return Column(
                         children: [
                           _ContactForm(),
@@ -99,10 +96,7 @@ class ContactScreen extends ConsumerWidget {
                     return Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          flex: 7,
-                          child: _ContactForm(),
-                        ),
+                        Expanded(flex: 7, child: _ContactForm()),
 
                         SizedBox(width: 24.w),
 
@@ -120,7 +114,12 @@ class ContactScreen extends ConsumerWidget {
                     );
                   },
                 ),
-                loading: () => ShimmerCard(height: 500.h,width: 900.w,borderRadius: 28.r,length: 2,),
+                loading: () => ShimmerCard(
+                  height: 500.h,
+                  width: 900.w,
+                  borderRadius: 28.r,
+                  length: 2,
+                ),
               ),
             ],
           ),
@@ -148,7 +147,7 @@ class ContactSection extends StatelessWidget {
 
           LayoutBuilder(
             builder: (context, constraints) {
-              if (constraints.maxWidth < 900.w) {
+              if (constraints.maxWidth < 900) {
                 return Column(
                   children: [
                     _ContactForm(),
@@ -206,7 +205,7 @@ class _ContactHeader extends StatelessWidget {
         SizedBox(height: 22.h),
 
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 800.w),
+          constraints: BoxConstraints(maxWidth: 800),
           child: CustomText(
             text: AppStrings.contactTitle,
             textColor: AppColors.lightText,
@@ -219,7 +218,7 @@ class _ContactHeader extends StatelessWidget {
         SizedBox(height: 20.h),
 
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 720.w),
+          constraints: BoxConstraints(maxWidth: 720),
           child: CustomText(
             text: AppStrings.contactDescription,
             textColor: AppColors.secondaryText,
@@ -234,7 +233,6 @@ class _ContactHeader extends StatelessWidget {
 }
 
 class _ContactForm extends ConsumerStatefulWidget {
-
   const _ContactForm();
 
   @override
@@ -299,38 +297,35 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
 
     ref.watch(setContactProvider.notifier).submit(model);
   }
-  void clear(){
-     _nameController.clear();
+
+  void clear() {
+    _nameController.clear();
     _emailController.clear();
     _subjectController.clear();
     _messageController.clear();
     _contactController.clear();
-
   }
+
   @override
   Widget build(BuildContext context) {
-final isLoading = ref.watch(
-  setContactProvider.select((state) => state.isLoading),
-);
+    final isLoading = ref.watch(
+      setContactProvider.select((state) => state.isLoading),
+    );
 
-ref.listen(setContactProvider, (previous, next) {
-  next.whenOrNull(
-    data: (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Message sent successfully'),
-        ),
+    ref.listen(setContactProvider, (previous, next) {
+      next.whenOrNull(
+        data: (_) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Message sent successfully')),
+          );
+        },
+        error: (error, stackTrace) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(error.toString())));
+        },
       );
-    },
-    error: (error, stackTrace) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(error.toString()),
-        ),
-      );
-    },
-  );
-});
+    });
     return CommonGreyCard(
       child: Form(
         key: _formKey,
@@ -405,11 +400,13 @@ ref.listen(setContactProvider, (previous, next) {
 
                 SizedBox(width: 20.w),
 
-                isLoading?AppLoadingWidget():CustomButton(
-                  onPressed: _submit,
-                  label: AppStrings.sendMessage,
-                  icon: Icons.north_east,
-                ),
+                isLoading
+                    ? AppLoadingWidget()
+                    : CustomButton(
+                        onPressed: _submit,
+                        label: AppStrings.sendMessage,
+                        icon: Icons.north_east,
+                      ),
               ],
             ),
           ],
@@ -485,7 +482,6 @@ class _ContactTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -612,7 +608,7 @@ class _ContactInfo extends StatelessWidget {
                 SizedBox(height: 18.h),
                 _ContactInfoItem(
                   svgPath: AppImages.linkedin,
-                  label: AppStrings.linkedin,                                
+                  label: AppStrings.linkedin,
                   value: linkedin!,
                 ),
               ],
@@ -724,7 +720,11 @@ class _ContactInfoItem extends StatelessWidget {
               color: AppColors.educationAddress,
             ),
             onPressed: () async {
-              await launchUrl(urlScheme!=null?Uri(scheme: urlScheme, path: value):Uri.parse(value));
+              await launchUrl(
+                urlScheme != null
+                    ? Uri(scheme: urlScheme, path: value)
+                    : Uri.parse(value),
+              );
             },
           ),
         ],

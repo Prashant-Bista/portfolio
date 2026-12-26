@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'personal_info_model.dart';
@@ -9,6 +9,7 @@ part of 'personal_info_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PersonalInfoModelCopyWith<PersonalInfoModel> get copyWith => _$PersonalInfoMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonalInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.email, email) || other.email == email)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.description, description) || other.description == description)&&(identical(other.facebook, facebook) || other.facebook == facebook)&&(identical(other.github, github) || other.github == github)&&(identical(other.instagram, instagram) || other.instagram == instagram)&&(identical(other.linkedin, linkedin) || other.linkedin == linkedin)&&const DeepCollectionEquality().equals(other.techStack, techStack)&&(identical(other.workExperience, workExperience) || other.workExperience == workExperience));
+  final _this = this as PersonalInfoModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonalInfoModel&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.photo, _this.photo) || other.photo == _this.photo)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.facebook, _this.facebook) || other.facebook == _this.facebook)&&(identical(other.github, _this.github) || other.github == _this.github)&&(identical(other.instagram, _this.instagram) || other.instagram == _this.instagram)&&(identical(other.linkedin, _this.linkedin) || other.linkedin == _this.linkedin)&&const DeepCollectionEquality().equals(other.techStack, _this.techStack)&&(identical(other.workExperience, _this.workExperience) || other.workExperience == _this.workExperience));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,address,email,photo,phone,description,facebook,github,instagram,linkedin,const DeepCollectionEquality().hash(techStack),workExperience);
+int get hashCode {
+  final _this = this as PersonalInfoModel;
+  return Object.hash(runtimeType,_this.name,_this.address,_this.email,_this.photo,_this.phone,_this.description,_this.facebook,_this.github,_this.instagram,_this.linkedin,const DeepCollectionEquality().hash(_this.techStack),_this.workExperience);
+}
 
 @override
 String toString() {
-  return 'PersonalInfoModel(name: $name, address: $address, email: $email, photo: $photo, phone: $phone, description: $description, facebook: $facebook, github: $github, instagram: $instagram, linkedin: $linkedin, techStack: $techStack, workExperience: $workExperience)';
+  final _this = this as PersonalInfoModel;
+  return 'PersonalInfoModel(name: ${_this.name}, address: ${_this.address}, email: ${_this.email}, photo: ${_this.photo}, phone: ${_this.phone}, description: ${_this.description}, facebook: ${_this.facebook}, github: ${_this.github}, instagram: ${_this.instagram}, linkedin: ${_this.linkedin}, techStack: ${_this.techStack}, workExperience: ${_this.workExperience})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PersonalInfoModelCopyWithImpl<$Res>
 /// Create a copy of PersonalInfoModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? address = null,Object? email = null,Object? photo = null,Object? phone = null,Object? description = null,Object? facebook = null,Object? github = null,Object? instagram = null,Object? linkedin = null,Object? techStack = null,Object? workExperience = null,}) {
-  return _then(_self.copyWith(
+  return _then(PersonalInfoModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -220,7 +226,7 @@ return $default(_that.name,_that.address,_that.email,_that.photo,_that.phone,_th
 @JsonSerializable()
 
 class _PersonalInfoModel implements PersonalInfoModel {
-  const _PersonalInfoModel({required this.name, required this.address, required this.email, required this.photo, required this.phone, required this.description, required this.facebook, required this.github, required this.instagram, required this.linkedin, @JsonKey(name: "tech_stack") required final  Map<String, dynamic> techStack, @JsonKey(name: "work_experience") required this.workExperience}): _techStack = techStack;
+  const _PersonalInfoModel({required this.name, required this.address, required this.email, required this.photo, required this.phone, required this.description, required this.facebook, required this.github, required this.instagram, required this.linkedin, @JsonKey(name: "tech_stack") required  Map<String, dynamic> techStack, @JsonKey(name: "work_experience") required this.workExperience}): _techStack = techStack;
   factory _PersonalInfoModel.fromJson(Map<String, dynamic> json) => _$PersonalInfoModelFromJson(json);
 
 @override final  String name;
@@ -255,16 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonalInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.email, email) || other.email == email)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.description, description) || other.description == description)&&(identical(other.facebook, facebook) || other.facebook == facebook)&&(identical(other.github, github) || other.github == github)&&(identical(other.instagram, instagram) || other.instagram == instagram)&&(identical(other.linkedin, linkedin) || other.linkedin == linkedin)&&const DeepCollectionEquality().equals(other._techStack, _techStack)&&(identical(other.workExperience, workExperience) || other.workExperience == workExperience));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonalInfoModel&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.email, email) || other.email == email)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.description, description) || other.description == description)&&(identical(other.facebook, facebook) || other.facebook == facebook)&&(identical(other.github, github) || other.github == github)&&(identical(other.instagram, instagram) || other.instagram == instagram)&&(identical(other.linkedin, linkedin) || other.linkedin == linkedin)&&const DeepCollectionEquality().equals(other.techStack, _techStack)&&(identical(other.workExperience, workExperience) || other.workExperience == workExperience));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,address,email,photo,phone,description,facebook,github,instagram,linkedin,const DeepCollectionEquality().hash(_techStack),workExperience);
+int get hashCode {
+    return Object.hash(runtimeType,name,address,email,photo,phone,description,facebook,github,instagram,linkedin,const DeepCollectionEquality().hash(_techStack),workExperience);
+}
 
 @override
 String toString() {
-  return 'PersonalInfoModel(name: $name, address: $address, email: $email, photo: $photo, phone: $phone, description: $description, facebook: $facebook, github: $github, instagram: $instagram, linkedin: $linkedin, techStack: $techStack, workExperience: $workExperience)';
+    return 'PersonalInfoModel(name: $name, address: $address, email: $email, photo: $photo, phone: $phone, description: $description, facebook: $facebook, github: $github, instagram: $instagram, linkedin: $linkedin, techStack: $techStack, workExperience: $workExperience)';
 }
 
 

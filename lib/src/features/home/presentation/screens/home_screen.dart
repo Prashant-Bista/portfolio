@@ -19,6 +19,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
+      showAnimation: true,
       body: SingleChildScrollView(
         child: Center(
           child: ConstrainedBox(
@@ -26,8 +27,8 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 100,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 100.w,
                     vertical: 64,
                   ),
                   child: Column(
@@ -68,8 +69,9 @@ class _HeroContent extends StatelessWidget {
       children: [
         // Availability chip
         LabelChip(
-          width: 200,
+          width: 290,
           label: AppStrings.availability,
+          fontSize: 16,
           backgroundColor: colors.primary.withValues(alpha: 0.10),
           textColor: colors.primary,
 
@@ -85,7 +87,7 @@ class _HeroContent extends StatelessWidget {
 
         // Description
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 510),
+          constraints: const BoxConstraints(maxWidth: 600),
           child: Text(
             AppStrings.heroDescription,
             style: textTheme.bodyLarge?.copyWith(height: 1.55),

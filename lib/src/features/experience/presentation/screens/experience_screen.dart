@@ -20,6 +20,7 @@ class ExperienceScreen extends ConsumerWidget {
     final experience = ref.watch(getExperienceProvider);
     final education = ref.watch(getEducationProvider);
     return CustomScaffold(
+      showAnimation: false,
       body: Column(
         children: [
           Expanded(
@@ -35,21 +36,20 @@ class ExperienceScreen extends ConsumerWidget {
                               ExperienceTimeline(experiences: data),
                           error: (Object error, StackTrace stackTrace) =>
                               ExperienceTimeline(experiences: staticExperience),
-                          loading: () => ResponsiveShimmer(height: 600.h,),
+                          loading: () => ResponsiveShimmer(height: 600.h),
                         ),
-                        SizedBox(height: 20.w,),
+                        SizedBox(height: 20.w),
                         education.when(
                           data: (List<EducationModel> data) =>
                               EducationSection(education: data),
                           error: (Object error, StackTrace stackTrace) =>
                               EducationSection(education: staticEducation),
-                          loading: () => ResponsiveShimmer(height: 500.h,),
+                          loading: () => ResponsiveShimmer(height: 500.h),
                         ),
                       ],
                     ),
                   ),
-                  PortfolioFooter()
-
+                  PortfolioFooter(),
                 ],
               ),
             ),

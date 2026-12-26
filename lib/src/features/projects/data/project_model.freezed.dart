@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'project_model.dart';
@@ -9,6 +9,7 @@ part of 'project_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ProjectModelCopyWith<ProjectModel> get copyWith => _$ProjectModelCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectModel&&(identical(other.google, google) || other.google == google)&&(identical(other.apple, apple) || other.apple == apple)&&(identical(other.github, github) || other.github == github)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.tags, tags)&&const DeepCollectionEquality().equals(other.caseStudy, caseStudy));
+  final _this = this as ProjectModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectModel&&(identical(other.google, _this.google) || other.google == _this.google)&&(identical(other.apple, _this.apple) || other.apple == _this.apple)&&(identical(other.github, _this.github) || other.github == _this.github)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.image, _this.image) || other.image == _this.image)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&const DeepCollectionEquality().equals(other.caseStudy, _this.caseStudy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,google,apple,github,name,description,image,const DeepCollectionEquality().hash(tags),const DeepCollectionEquality().hash(caseStudy));
+int get hashCode {
+  final _this = this as ProjectModel;
+  return Object.hash(runtimeType,_this.google,_this.apple,_this.github,_this.name,_this.description,_this.image,const DeepCollectionEquality().hash(_this.tags),const DeepCollectionEquality().hash(_this.caseStudy));
+}
 
 @override
 String toString() {
-  return 'ProjectModel(google: $google, apple: $apple, github: $github, name: $name, description: $description, image: $image, tags: $tags, caseStudy: $caseStudy)';
+  final _this = this as ProjectModel;
+  return 'ProjectModel(google: ${_this.google}, apple: ${_this.apple}, github: ${_this.github}, name: ${_this.name}, description: ${_this.description}, image: ${_this.image}, tags: ${_this.tags}, caseStudy: ${_this.caseStudy})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ProjectModelCopyWithImpl<$Res>
 /// Create a copy of ProjectModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? google = freezed,Object? apple = freezed,Object? github = freezed,Object? name = null,Object? description = null,Object? image = null,Object? tags = null,Object? caseStudy = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ProjectModel(
 google: freezed == google ? _self.google : google // ignore: cast_nullable_to_non_nullable
 as String?,apple: freezed == apple ? _self.apple : apple // ignore: cast_nullable_to_non_nullable
 as String?,github: freezed == github ? _self.github : github // ignore: cast_nullable_to_non_nullable
@@ -216,7 +222,7 @@ return $default(_that.google,_that.apple,_that.github,_that.name,_that.descripti
 @JsonSerializable()
 
 class _ProjectModel implements ProjectModel {
-  const _ProjectModel({this.google, this.apple, this.github, required this.name, required this.description, required this.image, required final  List<String> tags, @JsonKey(name: "case_study") final  Map<String, dynamic>? caseStudy}): _tags = tags,_caseStudy = caseStudy;
+  const _ProjectModel({this.google, this.apple, this.github, required this.name, required this.description, required this.image, required  List<String> tags, @JsonKey(name: "case_study")  Map<String, dynamic>? caseStudy}): _tags = tags,_caseStudy = caseStudy;
   factory _ProjectModel.fromJson(Map<String, dynamic> json) => _$ProjectModelFromJson(json);
 
 @override final  String? google;
@@ -255,16 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProjectModel&&(identical(other.google, google) || other.google == google)&&(identical(other.apple, apple) || other.apple == apple)&&(identical(other.github, github) || other.github == github)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other._tags, _tags)&&const DeepCollectionEquality().equals(other._caseStudy, _caseStudy));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProjectModel&&(identical(other.google, google) || other.google == google)&&(identical(other.apple, apple) || other.apple == apple)&&(identical(other.github, github) || other.github == github)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.tags, _tags)&&const DeepCollectionEquality().equals(other.caseStudy, _caseStudy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,google,apple,github,name,description,image,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_caseStudy));
+int get hashCode {
+    return Object.hash(runtimeType,google,apple,github,name,description,image,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_caseStudy));
+}
 
 @override
 String toString() {
-  return 'ProjectModel(google: $google, apple: $apple, github: $github, name: $name, description: $description, image: $image, tags: $tags, caseStudy: $caseStudy)';
+    return 'ProjectModel(google: $google, apple: $apple, github: $github, name: $name, description: $description, image: $image, tags: $tags, caseStudy: $caseStudy)';
 }
 
 
